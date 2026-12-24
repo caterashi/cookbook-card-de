@@ -7,10 +7,20 @@
   const FOTOS = ['https://cdn.jsdelivr.net/gh/caterashi/cookbook-card@main/img/', 'https://raw.githubusercontent.com/caterashi/cookbook-card/main/img/'];
   const ADJ = /\b(fein|frisch|gehackte[rsn]?|gemahlene[rsn]?|frische[rsn]?|kleine[rsn]?|große[rsn]?|rohe[rsn]?|ganze[rsn]?|gewürfelte[rsn]?|geriebene[rsn]?|geschälte[rsn]?|geröstete[rsn]?|kalte[rsn]?|geschmolzene[rsn]?|ungesalzene[rsn]?|gesalzene[rsn]?|unbehandelte[rsn]?|ungesüßte[rsn]?|flüssige[rsn]?|gekochte[rsn]?|reife[rsn]?|neue|native[rsn]?|extra|verquirlte?[rsn]?)\b/g;
   const GRUPPEN = [
+    [/^(hähnchen|hühner)-?(flügel|flügerl|wings)/, 'haehnchenfluegel', 'Hähnchenflügel'], [/^(hähnchen|hühner)-?(ober|unter)?-?(keule|schenkel)/, 'haehnchenkeule', 'Hähnchenkeulen'], [/^(hähnchen|hühner)-?(brust|brüst|filet|innenfilet|schnitzel|geschnetzelt)/, 'haehnchenbrust', 'Hähnchenbrust'],
+    [/^(ganzes? (hähnchen|huhn)|brathähnchen|brathuhn|suppenhuhn|suppenhühner|poularde|hähnchen ganz)$/, 'haehnchenganz', 'Ganzes Hähnchen'], [/^(hähnchen|huhn|hühner|hühnchen|(hähnchen|hühner|geflügel)fleisch|geflügel)$/, 'haehnchen', 'Hähnchen'],
+    [/^(puten|truthahn)-?(brust|brüst|filet|schnitzel|geschnetzelt)/, 'putenbrust', 'Putenbrust'], [/^puten-?(ober|unter)?(keule|schenkel)/, 'putenkeule', 'Putenkeulen'], [/^(pute|truthahn|babypute|puten-?fleisch)$/, 'pute', 'Pute'],
+    [/^enten-?(brust|brüst|filet)/, 'entenbrust', 'Entenbrust'], [/^enten-?keule/, 'entenkeule', 'Entenkeulen'], [/^(bauern|flug)?ente$/, 'ente', 'Ente'],
+    [/^((mageres|gemischtes) )?(rinder-?hack(fleisch)?|tatar)$/, 'rinderhack', 'Rinderhackfleisch', /gemischt/], [/^(gemischtes )?hack(fleisch)?( gemischt)?$/, 'hack', 'Hackfleisch'], [/^schweine-?(hack(fleisch)?|mett)$|^mett$/, 'schweinehack', 'Schweinehackfleisch'],
+    [/^(rinder-?|rump|hüft|flank|rib-?eye-?|sirloin-?)?steaks?$|^entrec[oô]te$|^roastbeef$/, 'rindersteak', 'Rindersteak'], [/^rinderfilets?(steaks?)?$/, 'rinderfilet', 'Rinderfilet'], [/^(rinder)?gulasch(fleisch)?$|^rinderschulter$/, 'rindergulasch', 'Rindergulasch'], [/^rinderrouladen?$/, 'rinderrouladen', 'Rinderrouladen'], [/^((mageres) )?rind(fleisch)?$/, 'rind', 'Rindfleisch'],
+    [/^schweine-?(filet|lende|medaillon)/, 'schweinefilet', 'Schweinefilet'], [/^(schweine)?-?schnitzel(fleisch)?$/, 'schweineschnitzel', 'Schweineschnitzel'], [/^(schweine|stiel)?-?koteletts?$/, 'schweinekotelett', 'Schweinekoteletts'], [/^schweine-?(nacken|hals|kamm)/, 'schweinenacken', 'Schweinenacken'], [/^schweine-?bauch/, 'schweinebauch', 'Schweinebauch'], [/^schweine-?(braten|schulter)/, 'schweinebraten', 'Schweinebraten'], [/^((mageres) )?schwein(e|efleisch)?$/, 'schwein', 'Schweinefleisch'],
+    [/^lamm-?keule/, 'lammkeule', 'Lammkeule'], [/^lamm-?(kotelett|karree|lachs)/, 'lammkotelett', 'Lammkoteletts'], [/^lamm(fleisch|schulter)?$/, 'lamm', 'Lammfleisch'],
+    [/^(gekochte[rn]? schinken|(scheiben )?kochschinken)$/, 'kochschinken', 'Kochschinken'], [/^((roher|geräucherter|italienischer) schinken|(serrano|parma|ibérico|räucher|roh)-?schinken|prosciutto)$/, 'rohschinken', 'Rohschinken'], [/^schinken$/, 'schinken', 'Schinken'], [/^bratw(u|ü)rste?$/, 'bratwurst', 'Bratwürste'],
+    [/^lachs(filets?)?$/, 'lachs', 'Lachs'], [/^(kabeljau|dorsch)-?(filets?)?$/, 'kabeljau', 'Kabeljau'],
     [/^(kirsch|zwetschgen|himbeer)wasser$/, 'kirschwasser', 'Kirschwasser'], [/^((rote|grüne|getrocknete|frische|kleine) )*(chilischoten?|peperoncin[io])$/, 'chili', 'Chili'], [/^(rosen|edelsüß|delikatess)-?paprika(pulver)?$/, 'paprikapulver', 'Paprikapulver'], [/^((dunkle|bittere) schokolade|(zart)?bitter-?(schokolade|kuvertüre))$/, 'zartbitter', 'Zartbitterschokolade'],
     [/^parmesankäse$/, 'parmesan', 'Parmesan'], [/^(risotto|langkorn|rundkorn|sushi|parboiled|duft)-?reis$/, 'reis', 'Reis'], [/^ingwer(wurzel|pulver)$/, 'ingwer', 'Ingwer'], [/^((geräucherter|durchwachsener|magerer|gewürfelter) )*((räucher|bauch|frühstücks)?speck|bacon(würfel)?)$/, 'speck', 'Speck'], [/^speiseöl$|^((weißer|weißen|braunen|raffinierter) )?(roh-|fein)?(kristall|roh|rohr|haushalts|fein|feinkristall)?zucker$|^rauchsalz$|^((weiße|bunte) )?pfefferkörner$/, '*', ''],
     [/^((helle|dunkle|süße) )?sojaso(ß|ss|uc)e$/, 'sojasauce', 'Sojasauce'], [/^(wein|kräuter|sherry|himbeer|tafel)essig$/, 'essig', 'Essig'], [/^(tagliatelle|penne|fusilli|bandnudeln|maccheroni|spirelli)$/, 'pasta', 'Pasta'], [/^((gehobelte|gestiftelte|blanchierte) )?mandel(n|blätter|stifte)$/, 'mandel', 'Mandeln'], [/^(bio-)?(zitronen(schale|zesten)|zitrone)$/, 'zitrone', 'Zitrone'], [/^bio-orangen?$/, 'orange', 'Orangen'],
-    [/^((süße|süßer|flüssiger) )?(schlag|süß)?(rahm|obers)$/, 'sahne', 'Sahne'], [/^(hühner(brust|brüste|fleisch|keulen?|schenkel|brustfilets?)?|huhn|hähnchen)$/, 'haehnchen', 'Hähnchen'], [/^(kumin|cumin)(körner|samen)?$/, 'kreuzkuemmel', 'Kreuzkümmel'], [/^koriander(körner|pulver)$/, 'koriander', 'Koriander (Gewürz)'], [/^korianderkraut$/, 'koriandergruen', 'Koriandergrün'],
+    [/^((süße|süßer|flüssiger) )?(schlag|süß)?(rahm|obers)$/, 'sahne', 'Sahne'], [/^(kumin|cumin)(körner|samen)?$/, 'kreuzkuemmel', 'Kreuzkümmel'], [/^koriander(körner|pulver)$/, 'koriander', 'Koriander (Gewürz)'], [/^korianderkraut$/, 'koriandergruen', 'Koriandergrün'],
     [/^(stückige tomaten|pizzatomaten|passata)$/, 'dosentomaten', 'Dosentomaten'], [/^(cocktail|cherry|strauch|flaschen|roma|eier|kirsch)-?tomaten?$/, 'tomate', 'Tomaten'], [/^zimt(pulver|stangen?)$/, 'zimt', 'Zimt'], [/^nelkenpulver$|^gewürznelken?$/, 'nelke', 'Nelken'], [/^(bio)?(frisch|trocken|back|germ)?(hefe|germ)$/, 'hefe', 'Hefe'], [/^(bienen|wald|blüten|akazien)honig$/, 'honig', 'Honig'],
     [/^(weizen)?stärke$/, 'staerke', 'Speisestärke'], [/^(dijon|estragon|süßer)-?\s?senf$/, 'senf', 'Senf'], [/^(gambas|krabben|nordseekrabben|shrimps?|riesengarnelen)$/, 'garnelen', 'Garnelen'], [/^(misch)?pilze$/, 'champignons', 'Champignons'], [/^bio-butter$|^butterwürfel$/, 'butter', 'Butter'],
     [/^(dosentomaten|gehackte tomaten|gewürfelte tomaten|passierte tomaten)/, 'dosentomaten', 'Dosentomaten'],
@@ -21,7 +31,7 @@
     [/^(rote |gehackte )?zwiebeln?$/, 'zwiebel', 'Zwiebeln'], [/^(gehackter )?knoblauch(zehe|knolle)?$/, 'knoblauch', 'Knoblauch'],
     [/^(ei|eier|eigelb|eiweiß|freiland.*|verquirltes ei.*)$/, 'ei', 'Eier'],
     [/^(gehackte )?(kirsch|fleisch|eier|rispen|dattel|mini-eier)?tomaten?$/, 'tomate', 'Tomaten'],
-    [/kartoffeln?$/, 'kartoffel', 'Kartoffeln', /süß/], [/^hähnchen(?!flügel)/, 'haehnchen', 'Hähnchen'],
+    [/kartoffeln?$/, 'kartoffel', 'Kartoffeln', /süß/],
     [/rinderhackfleisch$/, 'rinderhack', 'Rinderhackfleisch'], [/^(weizen|weizenbrot|brot)?mehl( mit backpulver)?$/, 'mehl', 'Mehl'],
     [/^(gesalzene |ungesalzene |geschmolzene |kalte )?butter$/, 'butter', 'Butter'], [/^(voll|fettarme )?milch$/, 'milch', 'Milch'],
     [/^(schlag|kaffee)?sahne$/, 'sahne', 'Sahne'], [/joghurt$/, 'joghurt', 'Joghurt'], [/zitronen?(saft|abrieb)?$/, 'zitrone', 'Zitrone'], [/limetten?(saft|abrieb)?$/, 'limette', 'Limette'],
@@ -35,14 +45,18 @@
     [/^(essig|weißer essig|apfelessig|(veganer )?weißweinessig|rotweinessig|sherryessig|malzessig)$/, 'essig', 'Essig'], [/haferflocken$/, 'haferflocken', 'Haferflocken'],
     [/^(flüssiger )?honig$/, 'honig', 'Honig'], [/^vanille/, 'vanille', 'Vanille', /sauce|pudding/], [/^(gemahlener )?zimt(stange)?$/, 'zimt', 'Zimt'], [/^(zartbitterschokolade|zartbitter-schokotropfen|schokotropfen)$/, 'zartbitter', 'Zartbitterschokolade'],
     [/kakao(pulver)?$/, 'kakao', 'Kakao'], [/^(gemahlene |geschälte )?mandel(n|blättchen)$/, 'mandel', 'Mandeln'], [/(^|\s|dijon)senf$/, 'senf', 'Senf'], [/kreuzkümmel(samen)?$/, 'kreuzkuemmel', 'Kreuzkümmel'],
-    [/kurkuma(pulver)?$/, 'kurkuma', 'Kurkuma'], [/lorbeerbl(att|ätter)$/, 'lorbeer', 'Lorbeerblätter'], [/nelken?$/, 'nelke', 'Nelken'], [/äpfel$|^apfel$/, 'apfel', 'Äpfel'], [/^lamm(fleisch|keule|schulter)$/, 'lamm', 'Lammfleisch'],
+    [/kurkuma(pulver)?$/, 'kurkuma', 'Kurkuma'], [/lorbeerbl(att|ätter)$/, 'lorbeer', 'Lorbeerblätter'], [/nelken?$/, 'nelke', 'Nelken'], [/äpfel$|^apfel$/, 'apfel', 'Äpfel'],
   ];
+  const SUCH = { haehnchenkeule: 'oberkeule unterkeule hähnchenschenkel hähnchenoberkeulen hühnerkeulen hühnerschenkel', haehnchenbrust: 'hühnerbrust hähnchenfilet hähnchenbrustfilet', haehnchenfluegel: 'hühnerflügel chicken wings', haehnchenganz: 'brathähnchen huhn suppenhuhn', putenbrust: 'putenschnitzel putenfilet', hack: 'faschiertes gemischtes', rinderhack: 'faschiertes', rindersteak: 'rumpsteak hüftsteak entrecote', rohschinken: 'serrano parmaschinken prosciutto', schweinenacken: 'schopf schweinekamm', schweinefilet: 'lungenbraten' };
   const SCHNELL = [
     ['Kühlschrank', ['Eier', 'Milch', 'Butter', 'Sahne', 'Joghurt', 'Parmesan', 'Mozzarella', 'Käse', 'Frischkäse', 'Saure Sahne', 'Quark']],
     ['Gemüse & Obst', ['Zwiebeln', 'Knoblauch', 'Kartoffeln', 'Karotten', 'Tomaten', 'Paprika', 'Frühlingszwiebeln', 'Champignons', 'Ingwer', 'Chili', 'Zitrone', 'Limette', 'Äpfel', 'Petersilie']],
+    ['Geflügel', ['Hähnchenbrust', 'Hähnchenkeulen', 'Hähnchenflügel', 'Ganzes Hähnchen', 'Putenbrust', 'Entenbrust']],
+    ['Rind, Schwein & Lamm', ['Hackfleisch', 'Rinderhackfleisch', 'Rindersteak', 'Rindergulasch', 'Rinderfilet', 'Rinderrouladen', 'Schweineschnitzel', 'Schweinekoteletts', 'Schweinefilet', 'Schweinenacken', 'Schweinebauch', 'Lammkeule', 'Lammkoteletts']],
+    ['Wurst & Schinken', ['Speck', 'Kochschinken', 'Rohschinken', 'Bratwürste', 'Salami', 'Chorizo']],
+    ['Fisch & Meeresfrüchte', ['Lachs', 'Garnelen', 'Thunfisch', 'Kabeljau', 'Räucherlachs']],
     ['Vorratsschrank', ['Mehl', 'Backpulver', 'Hefe', 'Reis', 'Pasta', 'Dosentomaten', 'Tomatenmark', 'Brühe', 'Speisestärke', 'Haferflocken', 'Honig', 'Kokosmilch', 'Kichererbsen', 'Semmelbrösel', 'Essig', 'Sojasauce', 'Senf', 'Zartbitterschokolade', 'Kakao', 'Vanille']],
     ['Gewürze', ['Paprikapulver', 'Kreuzkümmel', 'Oregano', 'Thymian', 'Basilikum', 'Koriander (Gewürz)', 'Kurkuma', 'Zimt', 'Lorbeerblätter', 'Chilipulver', 'Muskatnuss']],
-    ['Fleisch & Fisch', ['Hähnchen', 'Rinderhackfleisch', 'Speck', 'Lachs', 'Garnelen']],
   ];
   const EINHEIT = [['g', /^(g|gramm)$/i, 1], ['g', /^kg$/i, 1000], ['ml', /^ml$/i, 1], ['ml', /^cl$/i, 10], ['ml', /^(l|liter)$/i, 1000], ['TL', /^TL$/, 1], ['TL', /^EL$/, 3], ['Zehe', /^zehen?$/i, 1, 'Zehen'], ['Dose', /^dosen?$/i, 1, 'Dosen'], ['Bund', /^bund$/i, 1], ['Glas', /^(glas|gläser)$/i, 1, 'Gläser'],
     ['Packung', /^(packung(en)?|pck|päckchen)$/i, 1, 'Packungen'], ['Scheibe', /^scheiben?$/i, 1, 'Scheiben'], ['Zweig', /^zweige?$/i, 1, 'Zweige'], ['Stange', /^stangen?$/i, 1, 'Stangen'], ['Becher', /^becher$/i, 1], ['Handvoll', /^handvoll$/i, 1], ['Prise', /^prisen?$/i, 1, 'Prisen'], ['Kopf', /^(kopf|köpfe)$/i, 1, 'Köpfe'], ['Knolle', /^knollen?$/i, 1, 'Knollen']];
@@ -57,6 +71,9 @@
   const katVon = (d) => L((SUESS.find((x) => x[0] === d.u) || KAT.find((x) => x[0] === d.cat) || ['', d.u ? 'Dessert' : d.cat || ''])[1]);
   const norm = (s) => String(s || '').toLowerCase().trim();
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DECKT = { haehnchen: ['haehnchenbrust', 'haehnchenkeule', 'haehnchenganz'], haehnchenganz: ['haehnchen'], haehnchenbrust: ['haehnchen', 'haehnchenganz'], haehnchenkeule: ['haehnchen', 'haehnchenganz'], haehnchenfluegel: ['haehnchen', 'haehnchenganz'],
+    pute: ['putenbrust', 'putenkeule'], putenbrust: ['pute'], putenkeule: ['pute'], entenbrust: ['ente'], entenkeule: ['ente'], hack: ['rinderhack', 'schweinehack'],
+    rind: ['rindergulasch', 'rindersteak', 'rinderfilet'], rindergulasch: ['rind'], schwein: ['schweinebraten', 'schweinenacken', 'schweinefilet', 'schweineschnitzel'], schweinebraten: ['schwein'], lamm: ['lammkeule'], lammkeule: ['lamm'], schinken: ['kochschinken', 'rohschinken'], kochschinken: ['schinken'], rohschinken: ['schinken'] };
   const KCACHE = {};
   const kanon = (n) => {
     if (KCACHE[n]) return KCACHE[n];
@@ -450,21 +467,22 @@
       const z = this.shadowRoot.getElementById('vz'); if (z) z.textContent = (this._vorrat || []).length;
       this._render(); if (this._ovArt === 'inv') this._inventar(); else if (this._ovArt === 'detail') this._detail(this._ovId);
     }
-    _hab(n) { const k = kanon(n).k; return k === '*' || (this._habe || new Set()).has(k); }
+    _da(n) { const k = kanon(n).k; return k === '*' || (this._habe || new Set()).has(k); }
+    _hab(n) { return this._da(n) || (DECKT[kanon(n).k] || []).some((k) => (this._habe || new Set()).has(k)); }
     _fehlend(d) { const da = new Set(), l = []; d.ing.forEach(([n]) => { const e = kanon(n); if (!this._hab(n) && !da.has(e.k)) { da.add(e.k); l.push(n); } }); return l; }
     async _mehrere(namen) {
       this._vorrat = (this._vorrat || []).concat(namen.map((n) => ({ n }))); this._vorratNeu(); const l = this._l('vorrat');
       try { for (const n of namen) await l.dazu(n); } catch (e) { this._toast(L('Fehler beim Speichern')); }
       this._vorratLaden();
     }
-    async _hinzu(name) { if (this._hab(name)) this._toast(L('Ist schon da')); else await this._mehrere([name]); }
+    async _hinzu(name) { if (this._da(name)) this._toast(L('Ist schon da')); else await this._mehrere([name]); }
     async _raus(alt) {
       this._wahl = null; this._vorrat = this._vorrat.filter((v) => !alt.includes(v)); this._vorratNeu(); const l = this._l('vorrat');
       try { const da = await l.alle(); for (const v of alt) { const i = da.find((x) => x.uid === v.uid) || da.find((x) => x.summary === v.n); if (i) await l.weg(i.uid); } } catch (e) { this._toast(L('Fehler beim Speichern')); }
       this._vorratLaden();
     }
     async _leer(namen) {
-      const ks = namen.map((n) => kanon(n).k), alt = (this._vorrat || []).filter((v) => ks.includes(kanon(v.n).k)); if (!alt.length) return;
+      const ks = namen.flatMap((n) => (this._da(n) ? [kanon(n).k] : DECKT[kanon(n).k] || [])), alt = (this._vorrat || []).filter((v) => ks.includes(kanon(v.n).k)); if (!alt.length) return;
       const l = this._l('einkauf'), titel = alt.map((v) => ohneMenge(kanon(v.n).t)), neu = []; await this._raus(alt);
       try { const da = new Set((await l.alle()).filter((i) => i.status !== 'completed').map((i) => kern(i.summary))); for (const t of titel) if (!da.has(kanon(t).k)) { await l.dazu(t); neu.push(t); } } catch (e) { this._toast(L('Fehler: Einkaufsliste')); return; }
       this._toast(alt.length === 1 ? L('{0} steht auf der Einkaufsliste', titel[0]) : L('{0} Sachen stehen auf der Einkaufsliste', alt.length), async () => {
@@ -685,12 +703,12 @@
       const fokus = this.shadowRoot.activeElement && this.shadowRoot.activeElement.id === 'neu', inv = this._vorrat || [], vorher = this._ov.querySelector('.inv'), oben = vorher ? vorher.scrollTop : 0;
       const o = this._rahmen('inv', L('Mein Vorrat'), `<div class="inv"><div class="eingabe"><input class="suche" id="neu" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${L('Zutat suchen (z. B. Eier, Reis) …')}"><button class="knopf gold" id="neuok">${L('Hinzufügen')}</button></div>
         <h3 id="vsh"></h3><div class="chips" id="vs"></div>
-        <div id="schnell">${SCHNELL.map(([g, l], i) => `<div class="schnell"><h3>${g}${l.some((n) => !this._hab(n)) ? `<button data-gr="${i}">${L('alle markieren')}</button>` : ''}</h3><div class="chips">${l.map((n) => `<button class="chip ${this._hab(n) ? 'hab' : ''}" data-s="${esc(n)}">${this._hab(n) ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div></div>`).join('')}</div>
+        <div id="schnell">${SCHNELL.map(([g, l], i) => `<div class="schnell"><h3>${g}${l.some((n) => !this._da(n)) ? `<button data-gr="${i}">${L('alle markieren')}</button>` : ''}</h3><div class="chips">${l.map((n) => `<button class="chip ${this._da(n) ? 'hab' : ''}" data-s="${esc(n)}">${this._da(n) ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div></div>`).join('')}</div>
         <h3>${L('Zu Hause ({0})', inv.length)}</h3><div class="chips">${inv.length ? inv.map((v, i) => (v.n === this._wahl ? `<span class="paar"><button class="chip nach" data-nach="${i}">${esc(v.n)}: ${L('leer, nachkaufen')}</button><button class="chip" data-weg="${i}">${L('nur entfernen')}</button></span>` : `<button class="chip hab" data-wahl="${esc(v.n)}">${esc(v.n)}<span class="x">✕</span></button>`)).join('') : `<span class="leer">${L('Noch nichts eingetragen.')}</span>`}</div>
         <div class="meta">${L('Wasser, Salz, Pfeffer, Zucker und Öl gelten immer als vorhanden. Was du auf der Einkaufsliste abhakst, kommt von selbst hierher. Ist etwas leer, tippe es unter „Zu Hause“ an.')}</div></div>`);
       this._ov.querySelector('.overlay').style.alignItems = 'flex-start'; const neu = o.querySelector('#neu'), box = o.querySelector('#vs'); neu.value = this._invQ || '';
       const treffer = () => {
-        const q = norm(neu.value), frei = (this._zutaten || []).filter((z) => !this._hab(z.t)), rang = (z) => { const n = norm(z.t); return n.startsWith(q) ? 0 : n.split(/[\s\-(]+/).some((w) => w.startsWith(q)) ? 1 : n.includes(q) ? 2 : 9; };
+        const q = norm(neu.value), frei = (this._zutaten || []).filter((z) => !this._da(z.t)), rang = (z) => { const n = norm(z.t), a = SUCH[kanon(z.t).k] || ''; return n.startsWith(q) ? 0 : n.split(/[\s\-(]+/).some((w) => w.startsWith(q)) || (' ' + a).includes(' ' + q) ? 1 : n.includes(q) || a.includes(q) ? 2 : 9; };
         return q ? frei.map((z) => [rang(z), z]).filter((x) => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1].c - a[1].c).slice(0, 40).map((x) => x[1]) : [];
       };
       const nimm = (n) => { this._invQ = ''; neu.value = ''; this._hinzu(n); };
@@ -699,12 +717,12 @@
         box.innerHTML = !q ? '' : l.map((z) => `<button class="chip" data-neu="${esc(z.t)}">${esc(z.t)}<small>${z.c || ''}</small></button>`).join('') + (!l.some((z) => norm(z.t) === norm(q)) ? `<button class="chip hab" data-neu="${esc(q)}">＋ ${esc(q)}</button>` : '');
         box.querySelectorAll('[data-neu]').forEach((b) => { b.onclick = () => nimm(b.dataset.neu); });
       };
-      const ok = () => { const v = neu.value.trim(); if (!v) return; const l = treffer().filter((z) => norm(z.t).startsWith(norm(v))); nimm(l.length === 1 ? l[0].t : v); };
+      const ok = () => { const v = neu.value.trim(); if (!v) return; const l = treffer().filter((z) => norm(z.t).startsWith(norm(v)) || (SUCH[kanon(z.t).k] || '').includes(norm(v))); nimm(l.length === 1 ? l[0].t : v); };
       neu.oninput = () => { this._invQ = neu.value; malen(); }; neu.onkeydown = (e) => { if (e.key === 'Enter') ok(); }; o.querySelector('#neuok').onclick = ok;
       o.querySelectorAll('[data-weg]').forEach((b) => { b.onclick = () => this._raus([inv[Number(b.dataset.weg)]]); }); o.querySelectorAll('[data-nach]').forEach((b) => { b.onclick = () => this._leer([inv[Number(b.dataset.nach)].n]); });
       o.querySelectorAll('[data-wahl]').forEach((b) => { b.onclick = () => { this._wahl = b.dataset.wahl; this._inventar(); }; });
-      o.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { const n = b.dataset.s, k = kanon(n).k; if (!this._hab(n)) this._hinzu(n); else this._raus((this._vorrat || []).filter((v) => kanon(v.n).k === k)); }; });
-      o.querySelectorAll('[data-gr]').forEach((b) => { b.onclick = () => this._mehrere(SCHNELL[Number(b.dataset.gr)][1].filter((n) => !this._hab(n))); });
+      o.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { const n = b.dataset.s, k = kanon(n).k; if (!this._da(n)) this._hinzu(n); else this._raus((this._vorrat || []).filter((v) => kanon(v.n).k === k)); }; });
+      o.querySelectorAll('[data-gr]').forEach((b) => { b.onclick = () => this._mehrere(SCHNELL[Number(b.dataset.gr)][1].filter((n) => !this._da(n))); });
       malen(); if (fokus) neu.focus(); if (oben) o.querySelector('.inv').scrollTop = oben;
     }
     _detail(id, ueb) {
